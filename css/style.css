@@ -1,0 +1,689 @@
+:root{
+  --teal-900:#11282b;
+  --teal-850:#10282e;
+  --teal-800:#132c33;
+  --teal-750:#162f37;
+  --teal-700:#1a363e;
+  --teal-650:#142e37;
+  --teal-600:#173740;
+  --teal-500:#24515a;
+  --teal-border:#395c60;
+  --mint:#9addd0;
+  --mint-bright:#00ced1;
+  --off-white:#f2f7f5;
+  --muted:#c1d2d3;
+  --faq-bg:#eaf4f1;
+  --faq-ink:#18363b;
+  --faq-text:#35575b;
+  --faq-eyebrow:#21635e;
+  --faq-line:#b6cfca;
+  --font-serif:'Cormorant Garamond', serif;
+  --font-sans:'Roboto', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{max-width:100%;overflow-x:hidden;}
+body{font-family:var(--font-sans);background:var(--teal-800);color:var(--off-white);}
+img,svg{max-width:100%;}
+a{color:inherit;text-decoration:none;}
+.eyebrow{display:flex;align-items:center;gap:11px;font-size:11px;letter-spacing:2px;color:var(--mint);font-weight:500;text-transform:uppercase;}
+.eyebrow.dark{color:var(--faq-eyebrow);}
+.eyebrow .rule{width:28px;height:1px;background:var(--mint);display:inline-block;}
+.muted{color:var(--muted);}
+
+/* Repeating ceramic tile motif anchored to the viewport so adjacent sections align seamlessly */
+.motif-bg{position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:url('../assets/website-motif-tile.jpg');background-size:240px 240px;background-repeat:repeat;background-attachment:fixed;background-position:center top;}
+@media(max-width:680px){.motif-bg{background-size:160px 160px;background-attachment:scroll;}}
+
+/* Top bar */
+.topbar{background:#0b1a1d;border-bottom:1px solid var(--teal-border);}
+.topbar-inner{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:9px 96px;}
+.topbar-contact{display:flex;gap:26px;}
+.topbar-contact a{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);transition:color .25s ease;}
+.topbar-contact a svg{transition:transform .25s ease;}
+.topbar-contact a:hover svg{transform:translateY(-1px) scale(1.06);}
+.topbar-contact a:hover{color:var(--mint);}
+.topbar-social{display:flex;gap:14px;}
+.topbar-social a{color:var(--muted);display:flex;transition:color .25s ease,transform .25s ease;}
+.topbar-social a:hover{color:var(--mint);transform:translateY(-2px);}
+.topbar-social a:hover{color:var(--mint);}
+
+/* Navbar */
+.navbar{position:relative;background:var(--teal-900);border-bottom:1px solid var(--teal-border);z-index:100;}
+.navbar-bg{position:relative;overflow:hidden;}
+.ataturk-eyes{position:absolute;left:0;top:-45%;transform:translateY(-50%);width:100%;height:auto;opacity:.34;mix-blend-mode:normal;pointer-events:none;object-fit:contain;object-position:center;filter:none;}
+.navbar-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:18px 96px;gap:24px;max-width:1440px;margin:0 auto;}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;text-decoration:none;color:inherit;}
+a.brand{transition:opacity .25s ease;}
+a.brand:hover{opacity:.85;}
+.wordmark{display:flex;flex-direction:column;gap:2px;}
+.wm-main{font-family:var(--font-serif);font-size:23px;letter-spacing:.6px;}
+.wm-sub{font-size:9px;letter-spacing:2px;color:var(--mint);}
+.main-nav{display:flex;gap:28px;align-items:center;flex-wrap:nowrap;white-space:nowrap;}
+.nav-item{position:static;white-space:nowrap;}
+.nav-actions{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+
+.navbar-inner{flex-wrap:nowrap;}
+.main-nav a{font-size:14px;color:var(--muted);position:relative;padding:0 0 6px;white-space:nowrap;line-height:1;display:inline-flex;align-items:center;gap:5px;transition:color .25s ease;}
+.main-nav > .nav-item.has-mega{display:flex;align-items:center;}
+.main-nav > .nav-item.has-mega > a{align-items:center;padding-bottom:6px;}
+.main-nav > .nav-item.has-mega > a .chevron{display:block;margin-top:1px;}
+.main-nav a:hover{color:var(--off-white);}
+.main-nav a .chevron{transition:transform .3s ease,opacity .25s ease;opacity:.8;}
+.main-nav a:hover .chevron{opacity:1;}
+.nav-item.has-mega:hover .chevron, .mega-menu.force-open ~ a .chevron{transform:rotate(180deg);}
+.main-nav a.active{color:var(--mint);font-weight:500;}
+.main-nav a.active::after{content:'';position:absolute;left:0;bottom:0;width:23px;height:1px;background:var(--mint);}
+
+/* Mega menu - Figma stili: sade, italik serif liste + sağda tek açıklama */
+.mega-menu{
+  position:fixed;left:0;right:0;top:var(--header-h,128px);bottom:0;
+  background:var(--teal-800);
+  border-top:1px solid var(--teal-border);
+  z-index:90;display:flex;align-items:stretch;
+  opacity:0;visibility:hidden;transform:translateY(-16px);
+  transition:opacity .35s ease,transform .35s ease,visibility .35s;
+  pointer-events:none;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);
+}
+.mega-menu.force-open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;}
+@media(max-width:1024px){.mega-menu,.mega-menu.force-open{display:none !important;}}
+.mega-menu{overflow-y:auto;height:calc(100vh - var(--header-h,128px));max-height:none;}
+.mega-inner{display:flex;align-items:center;gap:80px;width:100%;max-width:1440px;margin:0 auto;padding:52px 96px;box-sizing:border-box;min-height:100%;}
+.mega-inner>.mega-practice{width:100%;}
+.mega-list{list-style:none;display:flex;flex-direction:column;gap:22px;flex:0 1 auto;min-width:0;max-width:100%;}
+.mega-list li a{overflow-wrap:normal;word-break:normal;}
+.mega-list li{overflow-wrap:normal;word-break:normal;}
+.mega-list li{font-family:var(--font-serif);font-style:normal;font-size:62px;line-height:1.06;color:var(--muted);cursor:pointer;transition:color .25s ease;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;}
+.mega-list li a{display:block;color:inherit;transition:padding-left .3s ease,color .25s ease;}
+.mega-list li a:hover{color:var(--off-white);padding-left:10px;}
+.mega-list li.active{color:var(--off-white);font-weight:600;text-decoration-color:var(--off-white);}
+.mega-desc{font-style:italic;font-family:var(--font-serif);font-size:18px;line-height:1.6;color:var(--muted);max-width:340px;min-width:0;flex:0 1 auto;min-height:1.6em;transition:opacity .25s ease;}
+
+/* Hamburger / mobil menü */
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;}
+.hamburger span{display:block;transition:transform .25s,opacity .25s;}
+.hamburger.open span:nth-child(2){opacity:0;}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:11px 20px;border-radius:2px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid transparent;text-decoration:none;transition:background-color .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease,transform .35s cubic-bezier(.22,.61,.36,1);}
+.btn svg{transition:transform .35s cubic-bezier(.22,.61,.36,1);}
+.btn-outline{border-color:var(--mint-bright);color:var(--mint);background:transparent;}
+.btn-outline:hover{background:rgba(0,206,209,.10);border-color:var(--mint);color:var(--off-white);transform:translateY(-2px);}
+.btn-outline:active{transform:translateY(0);}
+.btn-outline.light{color:var(--off-white);}
+.btn-solid{background:var(--mint-bright);border-color:var(--mint);color:var(--teal-900);}
+.btn-solid:hover{background:var(--mint);border-color:var(--mint-bright);transform:translateY(-2px);}
+.btn-solid:hover svg{transform:translate(2px,-2px);}
+.btn-solid:active{transform:translateY(0);}
+.btn.full{width:100%;justify-content:center;}
+
+/* Hero + Faaliyet Alanlarımız: tek ortak arka plan */
+.hero-practice{position:relative;overflow:hidden;background:
+    radial-gradient(ellipse 60% 90% at 15% 20%, rgba(154,221,208,.10), transparent 60%),
+    linear-gradient(115deg, #0e2126 0%, #142e37 38%, #1b414a 68%, #24525b 100%);}
+.hero-practice > .motif-bg{position:absolute;inset:0;}
+
+/* Hero */
+.hero{position:relative;padding:90px 96px 40px;background:transparent;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg, transparent 40%, rgba(242,247,245,.06) 48%, transparent 58%);pointer-events:none;}
+.link-underline{color:var(--off-white);font-size:14px;font-weight:500;border-bottom:1px solid var(--mint-bright);padding-bottom:4px;align-self:center;}
+.link-underline:hover{color:var(--mint);}
+.link-underline{transition:color .3s ease,border-color .3s ease,padding-left .3s ease;}
+.link-underline:hover{padding-left:4px;}
+.hero-filigran{position:absolute;right:160px;top:51px;width:450px;height:450px;}
+.hero-filigran .circle{position:absolute;border:1px solid var(--mint);border-radius:50%;opacity:.35;}
+.hero-filigran .c1{inset:117px;}
+.hero-filigran .c2{inset:79px;}
+.hero-filigran .c3{inset:40px;}
+.scales-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.5;}
+.hero-intro{position:relative;z-index:1;max-width:660px;}
+.hero h1{font-family:var(--font-serif);font-size:72px;line-height:1.05;letter-spacing:-1.2px;margin:23px 0;}
+.hero .lead{font-size:17px;line-height:1.6;color:var(--muted);margin-bottom:23px;}
+.hero-actions{display:flex;gap:12px;}
+.hero-rail{margin-top:58px;}
+.hero-rail hr{border:none;height:1px;background:var(--teal-border);margin-bottom:16px;}
+.rail-row{display:flex;justify-content:space-between;font-size:10px;letter-spacing:1.8px;font-weight:500;}
+.rail-row span:first-child{color:var(--muted);}
+.rail-row span:last-child{color:var(--mint);}
+
+/* Practice */
+.practice{padding:75px 0 40px;position:relative;overflow:hidden;background:transparent;}
+.practice-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:30px;padding:0 96px;position:relative;z-index:1;}
+.practice-head h2{font-family:var(--font-serif);font-size:56px;margin-top:8px;}
+.practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:0 96px;}
+.practice-grid.full{grid-template-columns:repeat(3,1fr);}
+.practice-card{background:var(--teal-700);border:1px solid rgba(154,221,208,.10);border-radius:2px;padding:24px 25px;display:flex;flex-direction:column;gap:20px;}
+.icon-tile svg{color:var(--mint);}
+.icon-tile.active svg{color:var(--teal-900);}
+
+/* Ana sayfa - sağdan sola kayan kartlar */
+.practice-marquee{position:relative;z-index:1;overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(to right,transparent,black 96px,black calc(100% - 96px),transparent);mask-image:linear-gradient(to right,transparent,black 96px,black calc(100% - 96px),transparent);}
+.marquee-track{display:flex;gap:22px;width:max-content;animation:marquee-scroll 32s linear infinite;padding-bottom:4px;}
+.marquee-track .practice-card{width:340px;min-height:248px;flex-shrink:0;justify-content:space-between;}
+.marquee-track .practice-card p{font-size:14px;line-height:1.55;}
+.practice-marquee:hover .marquee-track{animation-play-state:paused;}
+@keyframes marquee-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.card-top{display:flex;justify-content:space-between;align-items:center;}
+.icon-tile{width:48px;height:48px;border-radius:2px;background:#284950;display:flex;align-items:center;justify-content:center;transition:background-color .3s ease,color .3s ease;}
+.icon-tile.active{background:var(--mint);}
+.card-top .num{font-size:11px;letter-spacing:1.6px;color:var(--mint);font-weight:500;}
+.practice-card h3{font-family:var(--font-serif);font-size:30px;font-weight:400;}
+.practice-card p{font-size:15px;line-height:1.6;color:var(--muted);}
+.finish{border:none;height:1px;width:26px;background:var(--teal-border);}
+
+/* Lawyer */
+.lawyer{padding:77px 96px 76px;background:var(--teal-750);border-top:1px solid var(--teal-border);position:relative;overflow:hidden;}
+.lawyer::before{content:'';position:absolute;top:-160px;right:-160px;width:420px;height:420px;border-radius:50%;border:1px solid var(--teal-border);opacity:.3;}
+.lawyer::after{content:'';position:absolute;top:-100px;right:-100px;width:420px;height:420px;border-radius:50%;border:1px solid var(--teal-border);opacity:.18;}
+.lawyer-cols{display:flex;gap:64px;position:relative;z-index:1;}
+.portrait{position:relative;width:415px;flex-shrink:0;background:linear-gradient(145deg,#2c525a 0%,#1d3940 60%,#132a30 100%);border:1px solid var(--teal-border);height:536px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);}
+.portrait::before{content:'';position:absolute;inset:14px;border:1px solid var(--mint);opacity:.35;pointer-events:none;}
+.portrait::after{content:'';position:absolute;width:64px;height:64px;left:14px;top:14px;border-left:2px solid var(--mint-bright);border-top:2px solid var(--mint-bright);}
+.portrait-caption{position:absolute;top:40px;left:0;right:0;text-align:center;display:flex;flex-direction:column;gap:4px;z-index:2;}
+.portrait-caption span:first-child{font-size:11px;letter-spacing:2.15px;color:var(--mint);}
+.portrait-caption .sub{font-size:13px;color:var(--muted);}
+.portrait-ph{flex:1;background:
+    radial-gradient(circle at 50% 38%, rgba(154,221,208,.18), transparent 45%),
+    repeating-linear-gradient(135deg,#1b3339,#1b3339 12px,#172f35 12px,#172f35 24px);
+  position:relative;
+}
+.portrait-ph::before{content:'⚖';position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:120px;color:rgba(154,221,208,.18);}
+.portrait-badge{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(17,40,43,.75);backdrop-filter:blur(4px);border:1px solid var(--teal-border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:2;}
+.portrait-badge span{font-size:11px;letter-spacing:1.5px;color:var(--mint);}
+.bio{flex:1;}
+.bio h2{font-family:var(--font-serif);font-size:56px;margin:8px 0 21px;}
+.name-title h3{font-family:var(--font-serif);font-size:34px;font-weight:400;}
+.name-title span{font-size:11px;letter-spacing:2px;color:var(--mint);display:inline-block;border:1px solid var(--teal-border);padding:5px 10px;border-radius:2px;}
+.name-title{margin-bottom:21px;display:flex;align-items:center;gap:16px;}
+.bio-text{font-size:16px;line-height:1.65;margin-bottom:21px;padding-left:18px;border-left:2px solid var(--mint-bright);color:var(--muted);}
+.credentials hr{border:none;height:1px;background:var(--teal-border);}
+.cred-row{display:flex;align-items:center;gap:18px;padding:14px 0;}
+.cred-row.tall{align-items:flex-start;}
+.cred-row .num{font-size:10px;letter-spacing:1.5px;color:var(--mint);width:13px;}
+.cred-row .label{font-family:var(--font-serif);font-size:22px;width:175px;flex-shrink:0;}
+.cred-row .val{font-size:14px;color:var(--muted);}
+.two-col{display:flex;gap:40px;}
+.two-col p{line-height:1.6;}
+.cred-row .val p{margin-bottom:6px;}
+
+/* FAQ */
+.faq{background:var(--faq-bg);color:var(--faq-ink);padding:72px 96px;display:flex;gap:76px;}
+.faq-head{width:382px;max-width:100%;flex-shrink:0;display:flex;flex-direction:column;gap:12px;}
+.faq-head h2{font-family:var(--font-serif);font-size:48px;}
+.faq-head p{color:var(--faq-text);font-size:16px;}
+.faq-list{flex:1;}
+.faq-list hr{border:none;height:1px;background:var(--faq-line);}
+.faq-item{padding:16px 0;}
+.faq-item h4{font-size:19px;margin-bottom:5px;}
+.faq-item p{color:var(--faq-text);font-size:16px;}
+
+/* CTA and footer share one continuous motif background */
+.cta-footer{position:relative;overflow:hidden;background:var(--teal-850);}
+.motif-cta-footer{z-index:0;}
+.cta-consult{background:transparent;padding:70px 96px;display:flex;justify-content:center;position:relative;overflow:hidden;}
+.cta-box{position:relative;z-index:1;max-width:760px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.cta-box .eyebrow{justify-content:center;}
+.cta-box h2{font-family:var(--font-serif);font-size:44px;}
+.cta-box p{color:var(--muted);font-size:16px;line-height:1.6;margin-bottom:8px;white-space:nowrap;}
+@media(max-width:900px){.cta-box p{white-space:normal;}}
+
+/* Footer */
+.site-footer{background:transparent;padding:64px 96px 28px;position:relative;overflow:hidden;}
+.footer-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;margin-bottom:36px;}
+.footer-brand .brand{margin-bottom:16px;}
+.footer-tagline{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:14px;max-width:320px;}
+.footer-map-link{font-size:13px;color:var(--mint);border-bottom:1px solid var(--mint-bright);padding-bottom:2px;display:inline-block;margin-bottom:16px;}
+.footer-phone{font-size:14px;color:var(--off-white);}
+.footer-col{display:flex;flex-direction:column;gap:13px;}
+.footer-col-title{font-size:11px;letter-spacing:1.6px;color:var(--mint);font-weight:600;margin-bottom:4px;}
+.footer-col a{font-size:14px;color:var(--muted);line-height:1.4;}
+.footer-col a:hover{color:var(--off-white);}
+.footer-hours-label{font-size:14px;color:var(--off-white);font-weight:500;}
+.footer-hours{font-size:14px;color:var(--muted);line-height:1.6;}
+.site-footer hr{border:none;height:1px;background:var(--teal-border);margin-bottom:20px;}
+.footer-bottom-row{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;}
+.disclaimer{font-size:13px;color:var(--muted);line-height:1.6;max-width:760px;}
+.footer-copy{font-size:13px;color:var(--muted);}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,22,.7);align-items:center;justify-content:center;z-index:100;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--teal-800);border:1px solid var(--teal-border);border-radius:4px;padding:31px 33px;width:560px;max-width:90vw;}
+.modal.small{width:440px;text-align:center;}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.modal-head button{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;}
+.modal h2{font-family:var(--font-serif);font-size:32px;margin-bottom:8px;}
+.modal hr{border:none;height:1px;background:var(--teal-border);margin:16px 0;}
+.modal form{display:flex;flex-direction:column;gap:16px;}
+.row2{display:flex;gap:12px;}
+.modal input,.modal select,.modal textarea{background:var(--teal-700);border:1px solid var(--teal-border);color:var(--off-white);padding:11px 13px;border-radius:2px;font-family:var(--font-sans);font-size:14px;flex:1;}
+.modal textarea{min-height:68px;resize:vertical;}
+.check{width:48px;height:48px;border-radius:50%;background:var(--mint-bright);color:var(--teal-900);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px;}
+
+/* Faaliyet Alanlarımız - interactive section and footer share one motif backdrop */
+.practice-footer{position:relative;overflow:hidden;background:var(--teal-850);}
+.motif-practice-footer{z-index:0;}
+.practice-interactive{background:transparent;padding:70px 96px;display:flex;gap:90px;align-items:flex-start;border-bottom:1px solid var(--teal-border);position:relative;overflow:hidden;}
+/* Alt alan: motif kaldırıldı, düz renk zemin */
+.practice-footer{background:linear-gradient(to right,var(--teal-650) 0%,var(--teal-600) 54%,var(--teal-500) 100%);}
+.pi-list{position:relative;z-index:1;list-style:none;display:flex;flex-direction:column;gap:30px;flex-shrink:0;}
+.pi-list li{font-family:var(--font-serif);font-style:normal;font-size:30px;color:var(--muted);cursor:pointer;transition:color .2s;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:7px;}
+.pi-list li a{display:block;color:inherit;}
+.pi-list li.active{color:var(--off-white);font-weight:600;text-decoration-color:var(--off-white);}
+.pi-desc-wrap{position:relative;z-index:1;flex:1;padding-top:6px;}
+.pi-desc{font-family:var(--font-serif);font-style:italic;font-size:32px;line-height:1.5;color:var(--off-white);max-width:480px;}
+
+/* Shared page hero: motif backdrop sits behind the heading, solid gradient below */
+.page-hero{position:relative;overflow:hidden;padding:80px 96px 40px;background:var(--teal-800);}
+.page-hero > :not(.motif-bg){position:relative;z-index:1;}
+.page-hero .motif-bg{z-index:0;}
+.motif-host{position:relative;}
+.page-hero h1{font-family:var(--font-serif);font-size:64px;margin:16px 0;}
+.practice.detail{padding-top:50px;}
+
+/* Lawyer standalone page */
+.lawyer.standalone{padding-top:60px;}
+
+/* Contact page */
+.contact-page{display:grid;grid-template-columns:400px 1fr;gap:48px;padding:50px 96px 96px;align-items:start;position:relative;overflow:hidden;}
+.contact-info-card{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;background:var(--teal-700);border:1px solid var(--teal-border);border-radius:4px;padding:28px;}
+.contact-notice{font-size:13px;color:var(--muted);line-height:1.6;border-bottom:1px solid var(--teal-border);padding-bottom:16px;}
+.contact-row p{font-size:15px;margin-top:5px;}
+.contact-row a{color:var(--off-white);}
+.contact-row a:hover{color:var(--mint);}
+.contact-map{height:220px;border:1px solid var(--teal-border);border-radius:4px;overflow:hidden;margin-top:4px;}
+.contact-form-card{position:relative;z-index:1;background:var(--teal-700);border:1px solid var(--teal-border);border-radius:4px;padding:32px;}
+.contact-form-card h2{font-family:var(--font-serif);font-size:34px;margin-bottom:6px;}
+.consult-form{display:flex;flex-direction:column;gap:16px;margin-top:18px;}
+.consult-form input,.consult-form select,.consult-form textarea{background:var(--teal-600);border:1px solid var(--teal-border);color:var(--off-white);padding:12px 14px;border-radius:2px;font-family:var(--font-sans);font-size:14px;width:100%;}
+.consult-form textarea{min-height:100px;resize:vertical;}
+.form-hint{font-size:12px;color:var(--muted);line-height:1.5;}
+.form-hint.center{text-align:center;}
+.consent{display:block;font-size:13px;color:var(--muted);line-height:1.6;cursor:pointer;}
+.consent input{display:inline-block;vertical-align:-2px;margin:0 0 0 8px;float:right;}
+.consent span{display:inline;white-space:normal;word-break:normal;overflow-wrap:break-word;hyphens:none;}
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in-view{opacity:1;transform:translateY(0);}
+.reveal.in-view:only-child{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;}}
+.practice-card.reveal:nth-child(2){transition-delay:.08s;}
+.practice-card.reveal:nth-child(3){transition-delay:.16s;}
+.practice-card.reveal:nth-child(4){transition-delay:.24s;}
+.practice-card.reveal:nth-child(5){transition-delay:.32s;}
+.practice-card.reveal:nth-child(6){transition-delay:.4s;}
+
+/* CV / özgeçmiş düzeni */
+.cv-section{display:flex;flex-direction:column;gap:0;}
+.cv-block{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--teal-border);}
+.cv-block .bar{flex-shrink:0;width:150px;background:#223f45;color:var(--off-white);font-weight:700;letter-spacing:1px;padding:10px 14px;border-radius:2px;align-self:flex-start;font-size:13px;text-transform:uppercase;}
+.cv-block .items{flex:1;display:flex;flex-direction:column;gap:12px;}
+.cv-item b{display:block;font-size:14px;color:var(--off-white);margin-bottom:2px;}
+.cv-item span{font-size:13px;color:var(--muted);}
+
+@media(max-width:1320px) and (min-width:1025px){
+  .navbar-inner,.topbar-inner{padding-left:40px;padding-right:40px;}
+  .main-nav{gap:18px;}
+}
+
+/* Tablet ve altı: hamburger menüye geç */
+@media(max-width:1024px){
+  .topbar-contact a:nth-child(2){display:none;}
+  .main-nav{display:none;}
+  .nav-actions .btn{display:none;}
+  .hamburger{display:flex;}
+  .navbar-inner,.topbar-inner{padding-left:24px;padding-right:24px;}
+  .topbar-inner{flex-wrap:wrap;row-gap:4px;}
+  .mega-menu{display:none;}
+}
+
+@media(max-width:1100px){
+  .contact-page{grid-template-columns:1fr;}
+  .hero,.practice,.lawyer,.faq,.site-footer,.page-hero,.cta-consult,.practice-interactive{padding-left:24px;padding-right:24px;}
+  .practice-interactive{flex-direction:column;gap:30px;}
+  .lawyer-cols,.faq{flex-direction:column;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .practice-grid{display:grid;grid-template-columns:repeat(2,1fr);}
+  .portrait{width:100%;}
+  .hero h1{font-size:44px;}
+  .mega-inner{padding:36px 24px;gap:36px;flex-direction:column;align-items:flex-start;}
+  .mega-menu{top:var(--header-h,128px);max-height:calc(100vh - var(--header-h,128px));overflow-y:auto;}
+}
+
+@media(max-width:860px){
+  .lawyer-cols{gap:36px;}
+  .portrait{height:380px;}
+  .credentials .cred-row.tall, .cred-row.tall .two-col{flex-direction:column;gap:16px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cv-block{flex-direction:column;gap:10px;}
+  .practice-grid.full{grid-template-columns:1fr 1fr;}
+  .practice-grid{padding:0 24px;}
+  .cred-row .label{width:140px;}
+  .bio h2{font-size:44px;}
+  .faq{gap:36px;}
+  .faq-head{width:100%;}
+}
+
+@media(max-width:1024px){
+  .hero-filigran{display:none;}
+  .practice-marquee{-webkit-mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent);mask-image:linear-gradient(to right,transparent,black 24px,black calc(100% - 24px),transparent);}
+}
+
+@media(max-width:680px){
+  .topbar-social{display:none;}
+  .topbar-contact a:nth-child(2){display:flex;}
+  .topbar-contact{gap:14px;}
+  .hero{padding-top:56px;}
+  .hero h1{font-size:34px;}
+  .hero .lead{font-size:15px;}
+  .practice-head{flex-direction:column;align-items:flex-start;gap:14px;}
+  .practice-head h2{font-size:38px;}
+  .practice-grid,.practice-grid.full{grid-template-columns:1fr;}
+  .marquee-track .practice-card{width:280px;}
+  .lawyer-cols{flex-direction:column;}
+  .portrait{width:100%;height:320px;}
+  .bio h2{font-size:38px;}
+  .faq{flex-direction:column;gap:30px;padding:48px 20px;}
+  .faq-head{width:100%;}
+  .footer-grid{grid-template-columns:1fr;gap:28px;}
+  .footer-bottom-row{flex-direction:column;align-items:flex-start;gap:10px;}
+  .footer-bottom{flex-direction:column;gap:6px;align-items:flex-start;}
+  .cta-box h2{font-size:32px;}
+  .page-hero h1{font-size:40px;}
+  .contact-page{padding:40px 20px 60px;}
+  .navbar-inner,.topbar-inner{padding-left:16px;padding-right:16px;}
+  .mega-inner{padding:28px 16px;}
+  .mega-list li{font-size:42px;}
+  .mega-desc{font-size:19px;}
+  .pi-list li{font-size:22px;}
+  .pi-desc{font-size:22px;}
+  .practice-interactive{padding:40px 20px;gap:22px;}
+}
+
+/* Faaliyet alani detay sayfalari (yazi + CTA) */
+.article-body{max-width:880px;margin:0 auto;padding:60px 96px 80px;position:relative;z-index:1;}
+.article-body h2{font-family:var(--font-serif);font-size:38px;font-weight:500;line-height:1.2;margin:34px 0 12px;color:var(--off-white);}
+.article-body h2:first-child{margin-top:0;}
+.article-body p{font-size:16px;line-height:1.8;color:var(--muted);margin-bottom:14px;}
+.article-cta{margin-top:48px;padding-top:32px;border-top:1px solid var(--teal-border);display:flex;flex-direction:column;align-items:flex-start;gap:12px;}
+.article-cta h2{font-family:var(--font-serif);font-size:34px;font-weight:500;margin:0;}
+.article-cta p{font-size:16px;line-height:1.8;color:var(--muted);margin-bottom:6px;}
+.practice-card-link{display:block;color:inherit;text-decoration:none;}
+.practice-card-link:hover .icon-tile{background:var(--mint);}
+.practice-card-link:hover .icon-tile svg{color:var(--teal-900);}
+.practice-card-link .practice-card{height:100%;transition:border-color .2s,transform .2s;}
+.practice-card-link:hover .practice-card{border-color:var(--mint);transform:translateY(-3px);}
+.practice-card-link .practice-card h3{color:var(--off-white);}
+.practice-card-link:hover .practice-card h3{color:var(--mint);}
+@media(max-width:900px){
+  .article-body{padding:40px 24px 56px;}
+  .article-body h2{font-size:28px;}
+  .article-cta h2{font-size:26px;}
+}
+
+/* Ana sayfa - faaliyet karti hover: cerceve/golge yok, kutu sabit kalir */
+.practice-marquee .practice-card-link:hover .practice-card,
+.practice-marquee .practice-card-link:focus .practice-card,
+.practice-marquee .practice-card-link:active .practice-card{background:var(--teal-700);border-color:rgba(154,221,208,.10);transform:none;box-shadow:none;outline:none;}
+.practice-marquee .practice-card-link:hover .practice-card h3{color:var(--mint);}
+.practice-marquee .practice-card-link .practice-card,
+.practice-marquee .practice-card-link:focus-visible .practice-card{border-color:rgba(154,221,208,.10);outline:none;}
+.practice-marquee .practice-card-link:focus-visible{outline:none;}
+.practice-marquee .practice-card-link:hover .icon-tile{background:var(--mint);}
+
+/* Avukat özgeçmişi - yenilenmiş tasarım */
+.lawyer{background:linear-gradient(160deg,var(--teal-750) 0%,#122b32 55%,#0f262c 100%);}
+.lawyer-cols{display:flex;gap:60px;align-items:flex-start;position:relative;z-index:1;}
+.portrait{position:relative;width:400px;flex-shrink:0;height:540px;border:1px solid var(--teal-border);border-radius:3px;overflow:hidden;background:linear-gradient(150deg,#2f5b64 0%,#1d3940 58%,#10272d 100%);box-shadow:0 34px 70px rgba(0,0,0,.42);}
+.portrait::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(154,221,208,.20),transparent 55%);}
+.portrait::after{content:'';position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to top,rgba(9,22,25,.92),rgba(9,22,25,.35) 55%,transparent);}
+.portrait-ph{position:absolute;inset:0;background:
+    repeating-linear-gradient(135deg,rgba(154,221,208,.05),rgba(154,221,208,.05) 12px,transparent 12px,transparent 24px);
+}
+.portrait-ph::before{content:'⚖';position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:132px;color:rgba(154,221,208,.14);}
+.portrait-caption{position:absolute;top:26px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:center;z-index:2;}
+.portrait-caption span:first-child{font-size:10px;letter-spacing:2px;color:var(--mint);}
+.portrait-caption .sub{font-size:11px;color:var(--muted);letter-spacing:.4px;}
+.portrait-badge{position:absolute;left:22px;right:22px;bottom:22px;z-index:2;display:flex;flex-direction:column;gap:6px;padding:16px 18px;background:rgba(13,33,37,.72);backdrop-filter:blur(6px);border:1px solid var(--teal-border);border-radius:2px;}
+.portrait-badge span:first-child{font-family:var(--font-serif);font-size:23px;letter-spacing:.4px;color:var(--off-white);}
+.portrait-badge span:last-child{font-size:10px;letter-spacing:2px;color:var(--mint);}
+.bio{flex:1;min-width:0;}
+.bio h2{font-family:var(--font-serif);font-size:56px;font-weight:500;margin:10px 0 14px;line-height:1.05;}
+.name-title{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;}
+.name-title h3{font-family:var(--font-serif);font-size:32px;font-weight:500;}
+.name-title span{font-size:10px;letter-spacing:2px;color:var(--teal-900);background:var(--mint);padding:5px 11px;border-radius:2px;font-weight:700;}
+.bio-text{font-size:15.5px;line-height:1.75;color:var(--muted);margin-bottom:26px;padding:16px 20px;border-left:2px solid var(--mint-bright);background:rgba(154,221,208,.05);border-radius:0 2px 2px 0;}
+.credentials{margin-top:4px;}
+.credentials hr{border:none;height:1px;background:var(--teal-border);}
+.cred-row{display:flex;align-items:center;gap:18px;padding:15px 0;}
+.cred-row .num{font-size:10px;letter-spacing:1.5px;color:var(--mint);width:16px;flex-shrink:0;}
+.cred-row .label{font-family:var(--font-serif);font-size:21px;width:170px;flex-shrink:0;}
+.cred-row .val{font-size:14px;color:var(--muted);}
+@media(max-width:900px){
+  .lawyer-cols{gap:36px;}
+  .portrait{width:100%;height:340px;}
+  .bio h2{font-size:40px;}
+  .cred-row{flex-direction:column;align-items:flex-start;gap:6px;}
+  .cred-row .label{width:auto;}
+  .bio-text{padding:14px 16px;}
+}
+
+/* Mobil iyilestirmeler */
+@media(max-width:680px){
+  .topbar-inner{gap:10px;}
+  .topbar-contact a{font-size:12px;}
+  .navbar-inner{padding-top:14px;padding-bottom:14px;}
+  .hero{padding:44px 20px 34px;}
+  .hero h1{font-size:32px;letter-spacing:-.6px;margin:16px 0;}
+  .hero .lead{font-size:14.5px;line-height:1.7;}
+  .hero-actions{flex-direction:column;align-items:stretch;gap:10px;}
+  .hero-actions .btn{justify-content:center;}
+  .link-underline{align-self:flex-start;}
+  .hero-rail{margin-top:34px;}
+  .rail-row{flex-direction:column;gap:6px;font-size:9px;letter-spacing:1.2px;}
+  .practice{padding:52px 0 30px;}
+  .practice-head{padding:0 20px;}
+  .practice-head h2{font-size:32px;}
+  .practice-head .muted{font-size:14px;line-height:1.6;}
+  .marquee-track .practice-card{width:250px;min-height:230px;padding:20px;}
+  .marquee-track .practice-card h3{font-size:25px;}
+  .marquee-track .practice-card p{font-size:13.5px;}
+  .lawyer{padding:52px 20px;}
+  .faq{padding:44px 20px;gap:24px;}
+  .faq-head h2{font-size:34px;}
+  .faq-item h4{font-size:17px;}
+  .faq-item p{font-size:14.5px;}
+  .cta-consult{padding:48px 20px;}
+  .cta-box h2{font-size:28px;}
+  .cta-box p{font-size:14.5px;}
+  .site-footer{padding:48px 20px 24px;}
+  .footer-col a,.footer-col span{font-size:14px;}
+  .page-hero{padding:48px 20px 28px;}
+  .page-hero h1{font-size:34px;margin:12px 0;}
+  .page-hero .lead{font-size:14.5px;line-height:1.65;}
+  .contact-page{padding:32px 20px 52px;gap:28px;}
+  .contact-info-card,.contact-form-card{padding:20px;}
+  .contact-form-card h2{font-size:27px;}
+  .article-body{padding:34px 20px 46px;}
+  .article-body h2{font-size:26px;margin-top:28px;}
+  .article-body p{font-size:15px;line-height:1.75;}
+  .article-cta h2{font-size:24px;}
+  .article-cta .btn{width:100%;justify-content:center;}
+  .practice-interactive{padding:34px 20px;gap:20px;}
+  .pi-list li{font-size:21px;}
+  .pi-desc{font-size:20px;}
+  .cv-block{padding:18px 0;}
+  .cv-block .bar{width:auto;}
+  .mega-inner{padding:22px 16px;gap:20px;}
+  .mega-list li{font-size:38px;}
+  .mega-desc{font-size:18px;max-width:none;}
+  .modal{padding:22px 20px;}
+  .modal h2{font-size:26px;}
+  .modal input,.modal select,.modal textarea{font-size:15px;padding:12px 13px;}
+  .row2{flex-direction:column;}
+  .btn{font-size:14.5px;padding:12px 18px;}
+  .practice-grid,.practice-grid.full{padding:0 20px;}
+  .footer-grid{gap:22px;}
+  .footer-copy{white-space:normal;}
+  .modal{width:100%;max-width:calc(100vw - 24px);}
+  .modal.small{width:100%;}
+  .contact-map{height:180px;}
+  .bio h2{font-size:34px;}
+  .name-title h3{font-size:27px;}
+  .cred-row .label{font-size:19px;}
+  .portrait{height:300px;}
+  .portrait-badge span:first-child{font-size:20px;}
+  .hero-actions .link-underline{align-self:center;}
+  .topbar-inner{justify-content:space-between;}
+  .practice-head .eyebrow{font-size:10px;}
+  .article-cta .eyebrow{font-size:10px;}
+}
+@media(max-width:380px){
+  .hero h1{font-size:28px;}
+  .practice-head h2,.bio h2{font-size:28px;}
+  .marquee-track .practice-card{width:230px;}
+  .topbar-contact a{font-size:11.5px;}
+  .topbar-inner{padding-left:12px;padding-right:12px;}
+  .topbar-contact a svg{width:13px;height:13px;}
+  .wm-main{font-size:20px;}
+  .wm-sub{font-size:8px;letter-spacing:1.6px;}
+  .brand-mark img{width:34px;height:36px;}
+  .pi-desc{font-size:18px;}
+  .article-body h2{font-size:23px;}
+}
+
+/* Mobil menü (hamburger) - yenilenmiş panel */
+.mobile-nav{position:fixed;left:0;right:0;top:var(--mnav-top,120px);bottom:0;display:flex;flex-direction:column;gap:0;background:linear-gradient(180deg,#0d2126 0%,#102a31 55%,#14343c 100%);border-top:1px solid var(--teal-border);padding:22px 24px 32px;opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;transition:opacity .28s ease,transform .34s cubic-bezier(.22,.61,.36,1),visibility .28s;overflow-y:auto;z-index:95;}
+.mobile-nav.open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;display:flex;}
+.mobile-nav a{position:relative;color:var(--off-white);font-family:var(--font-serif);font-size:26px;line-height:1.2;padding:16px 0 16px 2px;border-bottom:1px solid rgba(154,221,208,.14);transition:color .25s ease,padding-left .3s ease;}
+.mobile-nav a:last-of-type{border-bottom:none;}
+.mobile-nav a:hover,.mobile-nav a:active{color:var(--mint);padding-left:8px;}
+.mobile-nav a.active{color:var(--mint);}
+.mobile-nav a.active::before{content:'';position:absolute;left:-14px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--mint);transform:translateY(-50%);}
+.mobile-nav .btn{margin-top:22px;justify-content:center;width:100%;}
+.mobile-nav .mnav-foot{margin-top:auto;padding-top:26px;display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(154,221,208,.14);}
+.mobile-nav .mnav-foot a{font-family:var(--font-sans);font-size:14px;color:var(--muted);padding:0;border:none;}
+.mobile-nav .mnav-foot a:hover{color:var(--mint);padding-left:0;}
+.mobile-nav .mnav-label{font-size:10px;letter-spacing:2px;color:var(--mint);margin-top:26px;}
+
+/* Hamburger butonu */
+.hamburger{position:relative;width:44px;height:44px;border:1px solid var(--teal-border);border-radius:3px;background:rgba(154,221,208,.06);align-items:center;justify-content:center;gap:5px;transition:border-color .25s ease,background-color .25s ease;}
+.hamburger:hover{border-color:var(--mint);background:rgba(154,221,208,.12);}
+.hamburger span{width:18px;height:1.6px;border-radius:2px;background:var(--off-white);}
+.hamburger.open span:nth-child(1){transform:translateY(6.6px) rotate(45deg);}
+.hamburger.open span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg);}
+.hamburger.open{border-color:var(--mint);}
+body.mnav-open{overflow:hidden;}
+
+@media(min-width:1025px){
+  .mobile-nav{display:none !important;}
+}
+@media(max-width:1024px){
+  .mobile-nav{display:flex;}
+  .navbar-bg{transition:filter .3s ease;}
+}
+
+/* Header goz bandi: mobil/tablet uyarlama (bosluk kalmasin, bandi kaplasin) */
+@media(max-width:1024px){
+  .navbar-bg{display:flex;align-items:center;justify-content:center;}
+  .ataturk-eyes{position:absolute;top:0;left:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:center 65%;}
+  .navbar-bg .navbar-inner{width:100%;}
+}
+@media(max-width:680px){
+  .ataturk-eyes{object-position:center 65%;}
+}
+
+@media(max-width:680px){
+  .mobile-nav{padding:18px 20px 28px;}
+  .mobile-nav a{font-size:23px;padding:14px 0 14px 2px;}
+  .mobile-nav a.active::before{left:-10px;}
+  .mobile-nav .btn{margin-top:18px;}
+  .hamburger{width:42px;height:42px;}
+}
+@media(max-width:380px){
+  .mobile-nav a{font-size:21px;}
+  .mobile-nav{padding:16px 16px 24px;}
+}
+
+/* Ana sayfa - özgeçmiş detayları (daha görünür) */
+.credentials{display:flex;flex-direction:column;gap:0;margin-top:6px;}
+.cred-block{padding:20px 0;border-top:1px solid rgba(154,221,208,.16);}
+.cred-block:last-child{border-bottom:1px solid rgba(154,221,208,.16);}
+.cred-block-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;}
+.cred-block-head .num{font-size:10px;letter-spacing:1.5px;color:var(--mint);}
+.cred-block-head h4{font-family:var(--font-serif);font-size:24px;font-weight:500;color:var(--off-white);letter-spacing:.2px;}
+.cred-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;}
+.cred-list li{position:relative;padding-left:18px;line-height:1.45;}
+.cred-list li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--mint);opacity:.75;}
+.cred-list li b{display:block;font-family:var(--font-sans);font-size:15px;font-weight:500;color:var(--off-white);letter-spacing:.1px;}
+.cred-list li span{display:block;font-size:13.5px;color:var(--mint);opacity:.85;margin-top:2px;letter-spacing:.2px;}
+.cred-empty{font-size:14px;color:var(--muted);}
+@media(max-width:680px){
+  .cred-block{padding:16px 0;}
+  .cred-block-head h4{font-size:20px;}
+  .cred-list li b{font-size:14px;}
+  .cred-list li span{font-size:12.5px;}
+}
+
+/* Mega menu - genis ekran olcekleme (tasmasiz: en uzun baslik 933px @66px) */
+@media(min-width:1900px){
+  .mega-inner{padding:56px 96px;gap:56px;max-width:1600px;}
+  .mega-list li{font-size:68px;line-height:1.05;}
+  .mega-desc{font-size:19px;max-width:330px;}
+}
+@media(max-width:1899px) and (min-width:1501px){
+  .mega-inner{padding:52px 72px;gap:48px;max-width:1440px;}
+  .mega-list li{font-size:62px;line-height:1.06;}
+  .mega-desc{font-size:18px;max-width:310px;}
+}
+@media(max-width:1500px) and (min-width:1281px){
+  .mega-inner{padding:44px 56px;gap:40px;}
+  .mega-list li{font-size:54px;line-height:1.08;}
+  .mega-desc{font-size:17px;max-width:290px;}
+}
+@media(max-width:1280px) and (min-width:1025px){
+  .mega-inner{padding:36px 40px;gap:32px;}
+  .mega-list li{font-size:44px;line-height:1.1;}
+  .mega-list{gap:16px;}
+  .mega-desc{font-size:16px;max-width:260px;}
+}
+@media(max-width:1120px) and (min-width:1025px){
+  .mega-inner{padding:30px 24px;gap:26px;}
+  .mega-list li{font-size:36px;}
+  .mega-desc{font-size:15px;max-width:230px;}
+}
+
+/* Mega menu - Faaliyet Alanlarimiz sayfasindaki interaktif liste (sol liste + sag aciklama) */
+.mega-practice{display:flex;gap:70px;align-items:flex-start;width:100%;}
+.mega-practice .pi-list{list-style:none;display:flex;flex-direction:column;gap:16px;flex:0 0 auto;min-width:0;max-width:100%;}
+.mega-practice .pi-list li{font-family:var(--font-serif);font-style:normal;font-size:84px;line-height:1.12;color:var(--muted);cursor:pointer;transition:color .2s ease,padding-left .3s ease;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:7px;white-space:normal;}
+.mega-practice .pi-list li a{display:block;color:inherit;}
+.mega-practice .pi-list li:hover{color:var(--off-white);padding-left:8px;}
+.mega-practice .pi-list li.active{color:var(--off-white);font-weight:600;text-decoration-color:var(--off-white);}
+.mega-practice .pi-desc-wrap{flex:1 1 auto;min-width:0;padding-top:6px;}
+.mega-practice .pi-desc{font-family:var(--font-serif);font-style:italic;font-size:32px;line-height:1.5;color:var(--off-white);max-width:480px;transition:opacity .25s ease;}
+@media(min-width:1900px){
+  .mega-practice{gap:36px;}
+  .mega-practice .pi-list li{font-size:74px;line-height:1.05;}
+  .mega-practice .pi-desc{font-size:25px;max-width:280px;}
+}
+@media(max-width:1899px) and (min-width:1501px){
+  .mega-practice{gap:34px;}
+  .mega-practice .pi-list li{font-size:68px;line-height:1.06;}
+  .mega-practice .pi-desc{font-size:22px;max-width:260px;}
+}
+@media(max-width:1500px) and (min-width:1281px){
+  .mega-practice{gap:36px;}
+  .mega-practice .pi-list li{font-size:64px;line-height:1.07;}
+  .mega-practice .pi-desc{font-size:21px;max-width:250px;}
+}
+@media(max-width:1280px) and (min-width:1025px){
+  .mega-practice{gap:32px;}
+  .mega-practice .pi-list{gap:10px;}
+  .mega-practice .pi-list li{font-size:64px;line-height:1.08;}
+  .mega-practice .pi-desc{font-size:18px;max-width:240px;}
+}
+@media(max-width:1120px) and (min-width:1025px){
+  .mega-practice{gap:26px;}
+  .mega-practice .pi-list li{font-size:52px;line-height:1.1;}
+  .mega-practice .pi-desc{font-size:16px;max-width:200px;}
+}
