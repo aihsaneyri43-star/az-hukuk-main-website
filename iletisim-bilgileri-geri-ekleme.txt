@@ -1,0 +1,27 @@
+<!-- ============================================================
+     ILETISIM BILGILERI — GERI EKLEME KODU (saklandi)
+     Telefon: 0 501 144 5953   E-posta: aihsaneyri43@gmail.com
+     Asagidaki bloklar 2026'da sayfalardan kaldirildi; geri koymak icin
+     ilgili sayfada ayni yere yapistir.
+
+     1) TOPBAR (header > .topbar > .topbar-inner icinde, .topbar-social'dan once):
+     <div class="topbar-contact">
+       <a href="tel:+905011445953"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M6.6 3h2.2a1 1 0 0 1 1 .8l.7 3.2a1 1 0 0 1-.5 1.1L8.5 9a12 12 0 0 0 6.5 6.5l.9-1.5a1 1 0 0 1 1.1-.5l3.2.7a1 1 0 0 1 .8 1v2.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3Z"/></svg>0 501 144 5953</a>
+       <a href="mailto:aihsaneyri43@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.2 6 8.8 6.6L20.8 6"/></svg>aihsaneyri43@gmail.com</a>
+     </div>
+
+     2) MOBIL MENU ALT BLOGU (.mobile-nav icinde, en sonda):
+     <div class="mnav-foot">
+       <span class="mnav-label">ILETISIM</span>
+       <a href="tel:+905011445953">0 501 144 5953</a>
+       <a href="mailto:aihsaneyri43@gmail.com">aihsaneyri43@gmail.com</a>
+     </div>
+
+     3) ILETISIM SAYFASI (.contact-info-card icinde, ADRES satirindan sonra):
+     <div class="contact-row"><span class="eyebrow">TELEFON</span><p><a href="tel:+905011445953">0 501 144 5953</a></p></div>
+     <div class="contact-row"><span class="eyebrow">E-POSTA</span><p><a href="mailto:aihsaneyri43@gmail.com">aihsaneyri43@gmail.com</a></p></div>
+     <div class="contact-row"><span class="eyebrow">WHATSAPP</span><p><a href="https://wa.me/905011445953" target="_blank" rel="noopener">Mesaj gonderin</a></p></div>
+
+     4) FOOTER (.footer-col icinde, .footer-map-link'ten sonra):
+     <p class="footer-phone">0 501 144 5953 / aihsaneyri43@gmail.com</p>
+     ============================================================ -->
