@@ -248,3 +248,76 @@ function drawFace(){
 }
 drawFace();
 }
+
+/* ===== EVLENME SORUSU / KONFETI (siteye ilk giris) ===== */
+(function(){
+  const overlay=document.getElementById('marryOverlay');
+  const canvas=document.getElementById('marryConfetti');
+  if(!overlay||!canvas) return;
+  /* Her sayfa yuklenisinde (yenilemede) tekrar calisir; kalicilik yok. */
+  document.body.style.overflow='hidden';
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden','false');
+
+  const ctx=canvas.getContext('2d');
+  let W=0,H=0,parts=[],raf=null,started=0;
+  const COLORS=['#9addd0','#00ced1','#ffffff','#f4efe6','#d9b978','#4fb3d9','#ffd9e8'];
+
+  function resize(){
+    W=canvas.width=Math.round(overlay.clientWidth*Math.min(2,window.devicePixelRatio||1));
+    H=canvas.height=Math.round(overlay.clientHeight*Math.min(2,window.devicePixelRatio||1));
+    canvas.style.width='100%'; canvas.style.height='100%';
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  function burst(fromLeft,n){
+    for(let i=0;i<n;i++){
+      const edge=fromLeft?0:W;
+      const dir=fromLeft?1:-1;
+      parts.push({
+        x:edge, y:H*0.15+Math.random()*H*0.7,
+        vx:dir*(4+Math.random()*9), vy:-(2+Math.random()*7),
+        w:6+Math.random()*8, h:8+Math.random()*10,
+        rot:Math.random()*Math.PI*2, vr:(Math.random()-.5)*.28,
+        c:COLORS[(Math.random()*COLORS.length)|0], life:0
+      });
+    }
+  }
+  burst(true,90); burst(false,90);
+
+  function tick(t){
+    if(!started) started=t;
+    const el=t-started;
+    ctx.clearRect(0,0,W,H);
+    for(let i=parts.length-1;i>=0;i--){
+      const p=parts[i];
+      p.vy+=0.16; p.x+=p.vx; p.y+=p.vy; p.vx*=0.992; p.rot+=p.vr; p.life++;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=p.c; ctx.globalAlpha=Math.max(0,1-p.life/260);
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+      if(p.y>H+80||p.life>260) parts.splice(i,1);
+    }
+    if(el<2600&&Math.random()<0.5){ if(Math.random()<0.5) burst(true,3); else burst(false,3); }
+    if(el>4200&&parts.length===0){
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+      window.removeEventListener('resize',resize);
+      setTimeout(()=>{ if(overlay.parentNode) overlay.parentNode.removeChild(overlay); },600);
+      return;
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+
+  // kullanici dokunur/ tiklar ise erken kapat
+  overlay.addEventListener('click',function(){
+    if(raf) cancelAnimationFrame(raf);
+    overlay.classList.remove('show');
+    overlay.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    setTimeout(()=>{ if(overlay.parentNode) overlay.parentNode.removeChild(overlay); },600);
+  });
+})();
