@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none;}
 .topbar-contact a svg{transition:transform .25s ease;}
 .topbar-contact a:hover svg{transform:translateY(-1px) scale(1.06);}
 .topbar-contact a:hover{color:var(--mint);}
-.topbar-social{display:flex;gap:14px;}
+.topbar-social{display:flex;gap:14px;margin-left:auto;}
 .topbar-social a{color:var(--muted);display:flex;transition:color .25s ease,transform .25s ease;}
 .topbar-social a:hover{color:var(--mint);transform:translateY(-2px);}
 .topbar-social a:hover{color:var(--mint);}
@@ -686,4 +686,39 @@ body.mnav-open{overflow:hidden;}
   .mega-practice{gap:26px;}
   .mega-practice .pi-list li{font-size:52px;line-height:1.1;}
   .mega-practice .pi-desc{font-size:16px;max-width:200px;}
+}
+
+/* ===== EVLENME SORUSU / KONFETI (ilk giris) ===== */
+.marry-overlay{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(6,16,19,.88);
+  backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;
+  padding:24px;
+}
+.marry-overlay.show{opacity:1;visibility:visible;}
+.marry-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.marry-box{position:relative;z-index:2;max-width:min(92vw,760px);text-align:center;}
+.marry-title{
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:clamp(30px,7vw,74px);
+  line-height:1.12;
+  letter-spacing:.5px;
+  color:#ffffff;
+  text-shadow:0 6px 40px rgba(0,0,0,.55);
+  margin:0;
+  animation:marry-in .9s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes marry-in{
+  0%{opacity:0;transform:translateY(18px) scale(.96);}
+  100%{opacity:1;transform:none;}
+}
+@media(max-width:680px){
+  .marry-title{font-size:clamp(26px,8.5vw,40px);line-height:1.2;}
+  .marry-box{padding:0 6px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .marry-title{animation:none;}
 }
